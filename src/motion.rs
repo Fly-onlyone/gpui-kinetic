@@ -1,9 +1,7 @@
 //! How things move: springs, entrances and stagger.
 //!
-//! The springs are the ones the original app gives Framer Motion
-//! (`frontend/src/utils/animations/variants.ts`). Framer describes a spring by
-//! stiffness, damping and mass, and so does GPUI, so the values carry over as
-//! they are. Motion 15.0.1 still takes them as physics, where stiffness,
+//! Framer Motion describes a spring by stiffness, damping and mass, and so
+//! does GPUI, so the values carry over as they are. Motion 15.0.1 still takes them as physics, where stiffness,
 //! damping and mass override duration and bounce
 //! (`motion-dom`, `animation/generators/spring.mjs`); all four springs here
 //! are underdamped, which its rewritten overdamped path does not touch.
@@ -67,8 +65,8 @@ pub const EXIT: Duration = Duration::from_millis(120);
 pub const PRESS_IN: Duration = Duration::from_millis(50);
 pub const PRESS_OUT: Duration = Duration::from_millis(250);
 
-/// How long the word "Saved" stays beside a setting. Not a motion of MUI or
-/// of the original app: long enough to be read, and gone before the next change.
+/// How long the word "Saved" stays beside a setting. Not a motion of MUI:
+/// long enough to be read, and gone before the next change.
 pub const NOTE_HOLD: Duration = Duration::from_millis(2500);
 
 /// How long a toast stays on screen. Not a motion: the `autoHideDuration` of
@@ -165,7 +163,7 @@ pub fn glide(elapsed: Duration) -> f32 {
 }
 
 /// A figure such as `286`, `62.5%` or `1,204 lines`, `progress` of the way
-/// up from zero: the original app's `RollingDigits`. Text that does not start
+/// up from zero. Text that does not start
 /// with a number is returned as it is.
 pub fn count_up(value: &str, progress: f32) -> String {
     let digits = value

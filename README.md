@@ -1,4 +1,4 @@
-# gpui-kinetic
+# GPUI Kinetic
 
 Springs, entrances and stagger for [GPUI](https://www.gpui.rs), with a global
 motion speed factor.
@@ -54,8 +54,8 @@ gpui_kinetic::speed::set(gpui_kinetic::parse_scale(
 ## GPUI version
 
 The crate depends on `gpui-pre` `=0.3.12`, the exact version that
-[gpui-kit](https://crates.io/crates/gpui-kit) 0.9.1 pins. GPUI types (`Pixels`,
-`Animation`, `Styled`) cross the crate boundary, so a crate built on gpui-kit
+[GPUI Kit](https://crates.io/crates/gpui-kit) 0.9.1 pins. GPUI types (`Pixels`,
+`Animation`, `Styled`) cross the crate boundary, so a crate built on GPUI Kit
 and this one must resolve to the same `gpui-pre`.
 
 ## License

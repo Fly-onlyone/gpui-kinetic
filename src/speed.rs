@@ -2,8 +2,8 @@
 //!
 //! A host calls [`set`] with a number above 1 to stretch every motion by
 //! that factor. A window capture can then catch an animation half way. The
-//! host's timers can hold by it too, so it stands apart from `motion`, which
-//! draws in the zoomed unit.
+//! host's own timers can hold by it too, so it is a module of its own and not
+//! a part of the springs.
 
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::Duration;

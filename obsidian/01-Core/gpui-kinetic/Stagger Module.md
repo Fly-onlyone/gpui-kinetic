@@ -24,6 +24,20 @@ The function is pure: it reads no clock and does not look at the speed factor. T
 
 - `pub fn stagger_delay(index: usize, step: Duration, cap: usize) -> Duration` — how long item `index` of a staggered group waits before it enters: `step` per item, and no more than `cap` steps in all. Items after the cap enter together with the last staggered one; without it the last row of a long table would arrive seconds late.
 
+## Tested by
+
+2 tests inline in `src/stagger.rs`.
+
+```sh
+cargo test -p gpui-kinetic --lib stagger::
+```
+
+## What the tests protect
+
+The tests hold that the wait grows by one step per item, starts at zero for the first item, stops growing at the cap so that items far past it get the same wait as the capped one, and that a cap of zero staggers nothing. They use a card step and a row step of different sizes.
+
+Not protected: a zero step, and an index so large that the product of step and cap overflows the 32-bit count the function converts to.
+
 ## Gotchas
 
 - Items after the cap do not stagger. They enter together with the last staggered item. This is the point of the cap: without it the last row of a long table would arrive seconds late.

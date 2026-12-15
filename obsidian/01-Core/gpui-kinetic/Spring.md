@@ -47,6 +47,20 @@ Members:
 - [[Enter]] — from `Enter`, `rise`, `slide`
 - [[Enter Module]] — from `enter`
 
+## Tested by
+
+5 tests inline in `src/spring.rs`.
+
+```sh
+cargo test -p gpui-kinetic --lib spring::
+```
+
+## What the tests protect
+
+The tests inside `src/spring.rs` hold the maths of `Spring`. `response` and `damping_ratio` give the expected figures for `SNAPPY` and agree with what GPUI computes from the same `SpringConfig`. `slowed` keeps the damping ratio, makes the response time the factor times longer, and with a factor of 1 changes nothing. `animation` has a positive length and its easing runs from 0 to 1.
+
+Not protected: `config` reading the global speed factor, an overshoot above 1 along the way, and bad inputs such as a mass of zero or less.
+
 ## Gotchas
 
 - A damping ratio below 1 means the spring overshoots its target and comes back.

@@ -1,9 +1,10 @@
 [package]
 name = "gpui-kinetic"
 description = "Springs, entrances and stagger for GPUI, with a global motion speed factor"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
-rust-version = "1.95"
+# gpui 0.3.0 calls `str::trim_prefix`, unstable before 1.100.
+rust-version = "1.100"
 license = "Apache-2.0"
 repository = "https://github.com/Fly-onlyone/gpui-kinetic"
 readme = "README.md"
@@ -16,11 +17,16 @@ include = ["/src/**", "/README.md", "/NOTICE", "/LICENSE"]
 all = { level = "warn", priority = -1 }
 
 [dependencies]
-# The exact version gpui-kit 0.9.1 pins. GPUI types cross the boundary between
-# this crate and a crate built on gpui-kit (`Animation`, `Pixels`, `Styled`),
-# so both must resolve to one gpui-pre; a looser requirement could pull in a
-# second copy whose types do not match.
-gpui = { package = "gpui-pre", version = "=0.3.12" }
+# Zed's published GPUI, at the exact version gpui-kit 1.0.0 pins. GPUI types
+# cross the boundary between this crate and a crate built on gpui-kit
+# (`Animation`, `Pixels`, `Styled`), so both must resolve to one gpui; a looser
+# requirement could pull in a second copy whose types do not match.
+gpui = "=0.3.0"
+
+# The upstream release the ported values were last checked against. The weekly
+# workflow `upstream.yml` compares it with the newest release on npm.
+[package.metadata.upstream]
+motion = "15.0.2"
 
 # Debug information for the dependencies (GPUI above all) and the incremental
 # cache take tens of gigabytes. Dependencies are built without debug

@@ -21,7 +21,7 @@ a theme or a zoom, so it fits under any UI built on GPUI.
 
 ```toml
 [dependencies]
-gpui-kinetic = "0.1"
+gpui-kinetic = "0.2"
 ```
 
 ## Example
@@ -53,10 +53,17 @@ gpui_kinetic::speed::set(gpui_kinetic::parse_scale(
 
 ## GPUI version
 
-The crate depends on `gpui-pre` `=0.3.12`, the exact version that
-[GPUI Kit](https://crates.io/crates/gpui-kit) 0.9.1 pins. GPUI types (`Pixels`,
-`Animation`, `Styled`) cross the crate boundary, so a crate built on GPUI Kit
-and this one must resolve to the same `gpui-pre`.
+The crate depends on [`gpui`](https://crates.io/crates/gpui) `=0.3.0`, the
+exact version that [GPUI Kit](https://crates.io/crates/gpui-kit) 1.0.0 pins.
+GPUI types (`Pixels`, `Animation`, `Styled`) cross the crate boundary, so a
+crate built on GPUI Kit and this one must resolve to the same `gpui`. Version
+0.1 is for GPUI Kit 0.9, on `gpui-pre` 0.3.12.
+
+## Upstream
+
+The spring semantics follow **Motion 15.0.2**. A weekly workflow
+(`.github/workflows/upstream.yml`) opens an issue when a newer Motion, `gpui`
+or GPUI Kit is out.
 
 ## License
 

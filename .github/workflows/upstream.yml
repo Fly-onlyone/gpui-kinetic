@@ -1,0 +1,43 @@
+name: Upstream
+
+# Every Monday, and on demand: is a newer gpui, GPUI Kit or Motion out than
+# this crate follows? `versions` keeps one issue labelled `upstream` in step
+# with the answer. `latest-compatible` builds against the newest versions the
+# requirements allow, so a semver-compatible release that breaks the crate
+# shows here before a user meets it.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 .github/scripts/upstream_check.py --crate gpui --paired-gpui
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  latest-compatible:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo update
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test

@@ -39,6 +39,20 @@ The factor lives in a static `SCALE` as the bits of an `f32` inside an atomic in
 - [[Glide Module]] — from `glide`
 - [[Spring]] — from `config`
 
+## Tested by
+
+3 tests inline in `src/speed.rs`.
+
+```sh
+cargo test -p gpui-kinetic --lib speed::
+```
+
+## What the tests protect
+
+The tests promise that the factor starts at 1, keeps a valid value, and falls back to 1 for anything that would speed motion up or is not a finite number: below 1, zero, negative, infinite or NaN. They also hold that `parse_scale` reads a plain number, trims spaces, and ignores text that is not a valid factor. The tests use a private `Factor`, not the global one, so they do not disturb each other.
+
+Not protected: the global `SCALE` itself, `set` and `scale` as the public functions, and `scaled` multiplying a duration. No test shows that other modules read the factor.
+
 ## Gotchas
 
 - Motion is never sped up. A value below 1, zero, a negative number, infinity or NaN is refused, and both `set` and `parse_scale` give 1 for it.

@@ -41,6 +41,20 @@ Members:
 
 - [[Enter Module]] — from `enter`
 
+## Tested by
+
+4 tests inline in `src/enter.rs`.
+
+```sh
+cargo test -p gpui-kinetic --lib enter::
+```
+
+## What the tests protect
+
+The tests hold what an `Enter` promises as data: `rise` and `slide` store the distance, spring and a zero wait, a negative distance flips the direction, and `after` keeps the wait. They also hold the curve of `at`: at progress 0 the element is at its start and invisible, at progress 1 it is at rest and opaque, and past 1 the offset overshoots while the opacity stays 1.
+
+Not protected: values between 0 and 1, a progress below 0, and how an `Enter` is applied to an element, which is in [[Enter Module]] and has no test.
+
 ## Gotchas
 
 - A negative distance flips the direction: `rise` with a negative value drops in from above, `slide` with a negative value comes in from the right.

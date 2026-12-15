@@ -35,6 +35,20 @@ The animation starts when the element first appears, and starts again whenever t
 - [[Speed Module]] — uses `scaled`
 - [[Spring]] — uses `animation`
 
+## Tested by
+
+4 tests inline in `src/enter.rs`.
+
+```sh
+cargo test -p gpui-kinetic --lib enter::
+```
+
+## What the tests protect
+
+The tests check the plain-data part of the module: the constructors keep the offsets as given (including negative ones), `after` keeps the wait, an entrance at progress 0 sits at its start offset and fully transparent, at progress 1 it is in place and fully opaque, and an overshoot moves the element past its place while the opacity stays at 1.
+
+Not protected: `EnterExt::enter` itself. No test builds a GPUI element, so the two-stage animation, the forced progress 0 during the wait, the replay when the id changes and the use of the speed factor have no check. A break there would show only on screen.
+
 ## Gotchas
 
 - The id decides when the entrance replays. Reusing one id for different elements in a list makes them share an animation; give each row its own, for example a pair of a name and the row index.

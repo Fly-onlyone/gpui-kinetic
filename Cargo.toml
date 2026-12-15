@@ -1,7 +1,7 @@
 [package]
 name = "gpui-kinetic"
 description = "Springs, entrances and stagger for GPUI, with a global motion speed factor"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 # gpui 0.3.0 calls `str::trim_prefix`, unstable before 1.100.
 rust-version = "1.100"

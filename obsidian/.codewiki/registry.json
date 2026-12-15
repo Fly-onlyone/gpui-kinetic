@@ -5,6 +5,16 @@
     "kind": "operations"
   },
   {
+    "id": "workflow:.github/workflows/ci.yml",
+    "path": "05-Operations/CI Workflow (ci.yml).md",
+    "kind": "workflow"
+  },
+  {
+    "id": "workflow:.github/workflows/upstream.yml",
+    "path": "05-Operations/CI Workflow (upstream.yml).md",
+    "kind": "workflow"
+  },
+  {
     "id": "mod:gpui_kinetic::count",
     "path": "01-Core/gpui-kinetic/Count Module.md",
     "kind": "concept"
@@ -20,6 +30,11 @@
     "kind": "concept"
   },
   {
+    "id": "ops:push-to-release",
+    "path": "05-Operations/From Push to Release.md",
+    "kind": "operations"
+  },
+  {
     "id": "mod:gpui_kinetic::glide",
     "path": "01-Core/gpui-kinetic/Glide Module.md",
     "kind": "concept"
@@ -33,6 +48,16 @@
     "id": "crate:gpui_kinetic",
     "path": "01-Core/gpui-kinetic/gpui-kinetic.md",
     "kind": "concept"
+  },
+  {
+    "id": "crate:root-python",
+    "path": "01-Core/gpui-kinetic-python/gpui-kinetic (gpui-kinetic-python).md",
+    "kind": "concept"
+  },
+  {
+    "id": "flow:crates",
+    "path": "00-Architecture/Package Dependency Flow.md",
+    "kind": "flow"
   },
   {
     "id": "mod:gpui_kinetic::speed",
@@ -55,8 +80,23 @@
     "kind": "concept"
   },
   {
+    "id": "ops:testing",
+    "path": "05-Operations/Testing.md",
+    "kind": "operations"
+  },
+  {
+    "id": "index:00-Architecture",
+    "path": "00-Architecture/_index.md",
+    "kind": "index"
+  },
+  {
     "id": "index:01-Core",
     "path": "01-Core/_index.md",
+    "kind": "index"
+  },
+  {
+    "id": "index:01-Core/gpui-kinetic-python",
+    "path": "01-Core/gpui-kinetic-python/_index.md",
     "kind": "index"
   },
   {

@@ -30,6 +30,20 @@ A total of zero returns 1 at once, since a move of no time has arrived. A raw pr
 
 - [[Speed Module]] — uses `scaled`
 
+## Tested by
+
+4 tests inline in `src/glide.rs`.
+
+```sh
+cargo test -p gpui-kinetic --lib glide::
+```
+
+## What the tests protect
+
+The tests hold the contract of `glide`: it is 0 at the start and exactly 1 at the total and after it, it follows the easing it is given and never goes backwards, the result is clamped when an easing goes below 0 or above 1, and a move of no time has already arrived.
+
+Not protected: the speed factor. Every test runs with the factor at 1, so no test shows that the total is stretched. A negative elapsed time is also not tried by any test.
+
 ## Gotchas
 
 - The end is exact. Once the elapsed time reaches the stretched total the function returns 1 without calling the easing, so an easing that ends at 0.98 still lands on 1.

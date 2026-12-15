@@ -1,7 +1,7 @@
 //! Springs, described the way Framer Motion describes them.
 //!
 //! Framer Motion describes a spring by stiffness, damping and mass, and so
-//! does GPUI, so the values carry over as they are. Motion 15.0.1 still takes
+//! does GPUI, so the values carry over as they are. Motion 15.0.2 still takes
 //! them as physics, where stiffness, damping and mass override duration and
 //! bounce (`motion-dom`, `animation/generators/spring.mjs`); all three presets
 //! here are underdamped, which its rewritten overdamped path does not touch.

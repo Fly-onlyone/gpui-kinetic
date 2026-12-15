@@ -26,6 +26,20 @@ A text that does not start with a number (`medium`, an empty string, `v2`) is re
 
 - `pub fn count_up(value: &str, progress: f32) -> String` — A figure such as `286`, `62.5%` or `1,204 lines`, `progress` of the way up from zero. Text that does not start with a number is returned as it is.
 
+## Tested by
+
+5 tests inline in `src/count.rs`.
+
+```sh
+cargo test -p gpui-kinetic --lib count::
+```
+
+## What the tests protect
+
+The tests pin the promises of `count_up`: a figure runs from 0 to exactly itself, the decimals and the suffix are kept (`62.5%`, `40 lines`), the last frame returns the text as written with its commas, a progress below 0 or above 1 never shows less than 0 or more than the figure, and text that is not a number comes back unchanged at any progress.
+
+Not protected: a figure with many decimals, a very large figure, a thousands separator during the count (the tests only show it is dropped), and a text that starts with a sign or a currency symbol.
+
 ## Gotchas
 
 - The commas of a figure are shown only in the final text. While it counts, `1,204` appears as `602` at half way, with no thousands separator; the original text comes back on the last frame.

@@ -43,9 +43,8 @@ Members:
 
 ## Used by
 
+- [[Enter]] — from `Enter`, `animations`, `rise`, `slide`
 - [[Spring Module]] — from `BOUNCY`, `GENTLE`, `SNAPPY`
-- [[Enter]] — from `Enter`, `rise`, `slide`
-- [[Enter Module]] — from `enter`
 
 ## Tested by
 

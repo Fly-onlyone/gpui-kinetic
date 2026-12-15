@@ -14,7 +14,7 @@ cargo test --workspace
 
 ```text
 Files with tests: 6
-Tests: 23
+Tests: 25
 Source files no test reaches: 1
 .github/scripts/upstream_check.py
 ```

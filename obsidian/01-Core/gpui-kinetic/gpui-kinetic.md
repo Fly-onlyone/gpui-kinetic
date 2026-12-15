@@ -19,7 +19,7 @@ It knows nothing about a theme, a zoom or any component set. Offsets are `gpui::
 
 ## How it works
 
-The crate root declares six public modules and re-exports their main items, so a user writes `gpui_kinetic::Enter` and not the full path. [[Spring Module]] holds the `Spring` type and the three presets. [[Enter Module]] turns a spring into a fade and a travel on any element. [[Stagger Module]], [[Count Module]] and [[Glide Module]] are small pure functions that the caller feeds with a delay, a progress or an elapsed time. [[Speed Module]] holds the speed factor that the springs, the waits and the glide all read.
+The crate root declares six public modules and re-exports their main items, so a user writes `gpui_kinetic::Enter` and not the full path. [[Spring Module]] holds the `Spring` type and the three presets. [[Enter Module]] turns a spring into a fade and a travel on any element; it adds a wait animation before the spring only when the entrance has a delay, because GPUI cannot run an animation of no length. [[Stagger Module]], [[Count Module]] and [[Glide Module]] are small pure functions that the caller feeds with a delay, a progress or an elapsed time. [[Speed Module]] holds the speed factor that the springs, the waits and the glide all read.
 
 A typical use builds an `Enter` from a distance and a preset, adds a wait from `stagger_delay`, and attaches it with the `enter` method of `EnterExt` on an element.
 
@@ -36,7 +36,7 @@ Modules:
 
 ## Tested by
 
-23 tests inline in the crate's source files.
+25 tests inline in the crate's source files.
 
 ```sh
 cargo test -p gpui-kinetic

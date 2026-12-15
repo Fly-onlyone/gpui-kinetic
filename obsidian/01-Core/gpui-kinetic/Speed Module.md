@@ -35,8 +35,8 @@ The factor lives in a static `SCALE` as the bits of an `f32` inside an atomic in
 
 ## Used by
 
-- [[Enter Module]] — from `enter`
 - [[Glide Module]] — from `glide`
+- [[Enter]] — from `animations`
 - [[Spring]] — from `config`
 
 ## Tested by

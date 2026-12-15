@@ -57,6 +57,7 @@ Not protected: the exact `EPSILON` value, the shape of the curve between the end
 - The three presets are all underdamped, with a damping ratio below 1, so even `GENTLE` overshoots a little. Only `BOUNCY` is meant to overshoot visibly.
 - There is no duration or bounce setting. A spring takes as long as its physics need.
 - The presets follow Motion's values; when the Motion version in `Cargo.toml` moves, check them again against its spring generator.
+- A spring animation always has a length above zero, which is what lets [[Enter Module]] chain it without a zero-length step.
 
 ## See also
 
